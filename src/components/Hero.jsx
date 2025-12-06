@@ -14,7 +14,6 @@ const Hero = () => {
 
     return (
         <div ref={ref} className="relative h-[800px] flex items-center justify-center overflow-hidden">
-            {/* Background Image with Parallax */}
             <motion.div
                 style={{ y: yBg }}
                 className="absolute inset-0 -z-10"
@@ -24,11 +23,9 @@ const Hero = () => {
                     alt="Peaceful sunrise over calm waters"
                     className="w-full h-full object-cover opacity-90 scale-110"
                 />
-                {/* Gradient Adjustment for Dark/Light Mode blending */}
                 <div className="absolute inset-0 bg-gradient-to-t from-neutral-50 via-black/20 to-transparent dark:from-neutral-950 dark:via-black/40 transition-colors duration-500" />
             </motion.div>
 
-            {/* Floating Particles */}
             <div className="absolute inset-0 pointer-events-none">
                 {[...Array(8)].map((_, i) => (
                     <motion.div

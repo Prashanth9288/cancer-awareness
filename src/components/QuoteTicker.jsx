@@ -9,13 +9,11 @@ const QuoteTicker = () => {
     const fetchQuote = async () => {
         setLoading(true);
         try {
-            // Using a reliable quote API or fallback
             const response = await fetch('https://api.quotable.io/random?tags=inspirational');
             if (!response.ok) throw new Error('Failed to fetch');
             const data = await response.json();
             setQuote({ content: data.content, author: data.author });
         } catch (error) {
-            // Fallback quotes if API fails
             const fallbacks = [
                 { content: "The human spirit is stronger than anything that can happen to it.", author: "C.C. Scott" },
                 { content: "Once you choose hope, anything’s possible.", author: "Christopher Reeve" },
@@ -29,7 +27,7 @@ const QuoteTicker = () => {
 
     useEffect(() => {
         fetchQuote();
-        const interval = setInterval(fetchQuote, 10000); // Auto refresh every 10s
+        const interval = setInterval(fetchQuote, 10000); 
         return () => clearInterval(interval);
     }, []);
 

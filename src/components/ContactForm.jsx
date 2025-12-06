@@ -5,7 +5,7 @@ import toast from 'react-hot-toast';
 
 const ContactForm = () => {
     const [formData, setFormData] = useState({ name: '', email: '', message: '' });
-    const [status, setStatus] = useState('idle'); // idle, submitting
+    const [status, setStatus] = useState('idle'); 
     const [errors, setErrors] = useState({});
 
     const validate = () => {
@@ -34,7 +34,6 @@ const ContactForm = () => {
         setErrors({});
         setStatus('submitting');
 
-        // Simulate API call
         setTimeout(() => {
             console.log('Form Submitted:', formData);
             setStatus('idle');
